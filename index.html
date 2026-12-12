@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecallRocket</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<section id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <a class="logo auth-logo" href="#">RecallRocket</a>
+    <div class="auth-tabs"><button id="showLogin" class="active" type="button">Login</button><button id="showRegister" type="button">Register</button></div>
+    <form id="loginForm">
+      <h1>Welcome back</h1><p class="lead">Log in to continue your study journey.</p>
+      <label>Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required></label>
+      <button class="btn auth-submit" type="submit">Login</button>
+    </form>
+    <form id="registerForm" hidden>
+      <h1>Create your account</h1><p class="lead">Join RecallRocket and build a daily study habit.</p>
+      <label>Full name<input id="regName" type="text" autocomplete="name" placeholder="Your name" required minlength="2"></label>
+      <label>Email address<input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Password<input id="regPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters" required minlength="6"></label>
+      <label>Confirm password<input id="regConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password" required minlength="6"></label>
+      <button class="btn auth-submit" type="submit">Create account</button>
+    </form>
+    <p id="authMessage" class="auth-message" role="alert"></p>
+    <p class="auth-note">Frontend demo: accounts are saved only in this browser.</p>
+  </div>
+</section>
+<div id="app" hidden>
+<header class="bar"><a class="logo" href="#home">RecallRocket</a>
+<nav><a href="#home">Home</a><a href="#study">Study <b id="dueN">0</b></a><a href="#gallery">Decks</a><a href="#board">Leaderboard</a></nav>
+<span class="welcome-user" id="welcomeUser"></span><span class="flame" title="Current streak">🔥 <span id="streakN">0</span></span>
+<button id="theme" aria-label="Toggle dark mode">◐</button><button id="logout" type="button">Logout</button></header>
+<main>
+<section id="home" class="view"><h1>You forget 70% in 48 hours. Review each card right before you would.</h1>
+<p class="lead">RecallRocket schedules every flashcard with the SM-2 algorithm, so easy cards fade out and hard ones come back sooner.</p>
+<a class="btn" href="#study">Start today's review</a>
+<div class="steps"><div><h3>Rate honestly</h3><p>Grade 0–5 after flipping. Below 3 resets the card.</p></div>
+<div><h3>Intervals grow</h3><p>1 day, then 6, then interval × ease factor.</p></div>
+<div><h3>Keep the streak</h3><p>Review once a day and climb your campus board.</p></div></div></section>
+<section id="study" class="view"><div class="row"><select id="deckSel"></select><button id="shuffle">Shuffle</button><span id="prog"></span></div>
+<div class="scene"><div class="card" id="card" tabindex="0"><div class="face front" id="qf"></div><div class="face back" id="af"></div></div></div>
+<p class="hint">Space flips · keys 0–5 rate</p><div class="rate" id="rate"></div><p id="msg" class="msg"></p></section>
+<section id="gallery" class="view"><div class="row"><h2>Decks</h2><button id="newBtn">New card</button></div><div class="grid" id="grid"></div></section>
+<section id="board" class="view"><h2>Campus leaderboard</h2><ol id="lb"></ol></section>
+</main>
+<dialog id="dlg"><form method="dialog" id="f"><h3>New card</h3>
+<label>Deck <input id="fd" value="Algorithms" required></label><label>Question <textarea id="fq" required></textarea></label><label>Answer <textarea id="fa" required></textarea></label>
+<div class="mini"><div class="face front" id="pq">Question preview</div><div class="face back" id="pa">Answer preview</div></div>
+<div class="row"><button value="cancel" formnovalidate>Cancel</button><button id="save" value="ok">Save card</button></div></form></dialog>
+</div>
+<script src="app.js"></script></body></html>
